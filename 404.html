@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stranica nije pronađena – Visage Smile</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="fonts.css">
+<script>
+  // Pronalazi koren sajta: radi i na korisnik.github.io/repo/ i na sopstvenom domenu.
+  (function () {
+    var deo = location.pathname.split('/')[1];
+    var kandidati = deo ? ['/' + deo + '/', '/'] : ['/'];
+    function primeni(koren) {
+      document.querySelectorAll('[data-koren]').forEach(function (a) { a.href = koren + a.getAttribute('data-koren'); });
+      var l = document.querySelector('link[rel=stylesheet]'); if (l) l.href = koren + 'fonts.css';
+      var i = document.querySelector('link[rel=icon]'); if (i) i.href = koren + 'favicon-32.png';
+      var img = document.querySelector('img[data-logo]'); if (img) img.src = koren + 'visage-smile-logo.jpg';
+    }
+    function probaj(n) {
+      if (n >= kandidati.length) return primeni('/');
+      fetch(kandidati[n] + 'fonts.css', { method: 'HEAD' }).then(function (r) { r.ok ? primeni(kandidati[n]) : probaj(n + 1); }, function () { probaj(n + 1); });
+    }
+    document.addEventListener('DOMContentLoaded', function () { probaj(0); });
+  })();
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F8F8;color:#1B2B2D;font-family:'Figtree',system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  h1{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:clamp(28px,5vw,44px);letter-spacing:-.02em;margin:18px 0 10px}
+  p{font-size:17px;line-height:1.6;color:#4A5A5C;margin:0 0 26px}
+  a{display:inline-block;background:#12707A;color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px}
+  a:hover{background:#0D3F45}
+</style>
+</head>
+<body>
+<main>
+  <img data-logo src="visage-smile-logo.jpg" alt="Visage Smile" width="72" height="72" style="border-radius:16px">
+  <h1>Stranica nije pronađena</h1>
+  <p>Adresa koju ste otvorili ne postoji ili je premeštena.</p>
+  <a href="index.html" data-koren="">Nazad na početnu</a>
+</main>
+</body>
+</html>

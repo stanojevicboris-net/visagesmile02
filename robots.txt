@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://visagesmile.rs/sitemap.xml
